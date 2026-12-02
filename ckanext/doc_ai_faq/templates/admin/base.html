@@ -1,0 +1,7 @@
+{# Adds the DOC-AI-FAQ tab to the sysadmin menu. #}
+{% ckan_extends %}
+
+{% block content_primary_nav %}
+  {{ super() }}
+  {{ h.build_nav_icon('doc_ai_faq.admin', 'DOC-AI-FAQ', icon='robot') }}
+{% endblock %}

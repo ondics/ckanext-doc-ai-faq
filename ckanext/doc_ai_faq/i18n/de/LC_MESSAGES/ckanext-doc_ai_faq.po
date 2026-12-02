@@ -1,0 +1,129 @@
+# German translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-02 09:33+0000\n"
+"PO-Revision-Date: 2026-12-02 09:33+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "AI endpoint"
+msgstr "AI-Endpunkt"
+
+msgid "AI access token"
+msgstr "AI-Zugangstoken"
+
+msgid "saved – leave empty to keep"
+msgstr "gespeichert – leer lassen zum Beibehalten"
+
+msgid "AI model"
+msgstr "AI-Modell"
+
+msgid "FAQ prompt"
+msgstr "FAQ-Prompt"
+
+msgid "Save"
+msgstr ""
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Address of the AI service."
+msgstr "Adresse des KI-Dienstes."
+
+msgid "Key from the AI provider. Leave empty to keep the saved one."
+msgstr "Schlüssel vom KI-Anbieter. Leer lassen, um den gespeicherten zu behalten."
+
+msgid "Name of the model."
+msgstr "Name des Modells."
+
+msgid "All OpenAI models"
+msgstr "Alle OpenAI-Modelle"
+
+msgid "Instruction for the AI."
+msgstr "Anweisung an die KI."
+
+msgid "In the dataset"
+msgstr "Im Datensatz"
+
+msgid "Custom Field"
+msgstr ""
+
+#, python-format
+msgid "Edit the dataset and add under <em>%(field)s</em>:"
+msgstr "Datensatz bearbeiten und unter <em>%(field)s</em> eintragen:"
+
+msgid "required"
+msgstr "Pflicht"
+
+msgid "The questions, each line starts with *."
+msgstr "Die Fragen, jede Zeile beginnt mit *."
+
+msgid "Name of a resource, PDF or text."
+msgstr "Name einer Ressource, PDF oder Text."
+
+msgid "optional"
+msgstr "optional"
+
+msgid "true = no FAQ for this dataset."
+msgstr "true = keine FAQ für diesen Datensatz."
+
+msgid "Set automatically. Do not change."
+msgstr "Wird automatisch gesetzt. Nicht ändern."
+
+msgid "The FAQ appears about one minute after saving."
+msgstr "Die FAQ erscheint etwa eine Minute nach dem Speichern."
+
+msgid "Questions and answers about the document"
+msgstr "Fragen und Antworten zum Dokument"
+
+msgid "The FAQ is being generated. Please reload the page in about one minute."
+msgstr "FAQ wird gerade erzeugt. Bitte laden Sie die Seite in etwa einer Minute neu."
+
+msgid "The FAQ could not be generated:"
+msgstr "FAQ konnte nicht erzeugt werden:"
+
+msgid ""
+"The document is too large for the AI model. Use a shorter document or choose "
+"a model with more context in the DOC-AI-FAQ settings."
+msgstr ""
+"Das Dokument ist zu groß für das KI-Modell. Bitte ein kürzeres Dokument "
+"verwenden oder in den DOC-AI-FAQ Einstellungen ein Modell mit mehr Kontext "
+"wählen."
+
+#, python-format
+msgid "Document: %(name)s"
+msgstr "Dokument: %(name)s"
+
+#, python-format
+msgid ""
+"These answers were generated automatically by AI (%(model)s) from the "
+"document and may contain errors. Click a question to show the answer."
+msgstr ""
+"Diese Antworten wurden mithilfe von KI (%(model)s) automatisch aus dem "
+"Dokument erzeugt und können Fehler enthalten. Klicken Sie auf eine Frage, um "
+"die Antwort anzuzeigen."
+
+msgid "Key"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Value"
+msgstr ""
+
+msgid "DOC-AI-FAQ settings saved."
+msgstr "DOC-AI-FAQ Einstellungen gespeichert."
+

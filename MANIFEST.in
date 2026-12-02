@@ -1,0 +1,3 @@
+include README.md
+include LICENSE
+recursive-include ckanext/doc_ai_faq *.html *.yaml *.yml *.css *.po *.pot *.mo

@@ -1,0 +1,8 @@
+{# Dataset page: FAQ block above Additional Info, internal extras hidden from the table. #}
+{% ckan_extends %}
+
+{% block package_additional_info %}
+  {% snippet "doc_ai_faq/faq.html", pkg=pkg %}
+  {% snippet "package/snippets/additional_info.html",
+     pkg_dict=dict(pkg, extras=pkg.extras|rejectattr("key", "in", ["doc-ai-questions", "doc-ai-faq", "doc-ai-error"])|list) %}
+{% endblock %}

@@ -1,0 +1,65 @@
+{# Settings form of the DOC-AI-FAQ tab (view: web/admin.py). #}
+{% extends "admin/base.html" %}
+
+{% import 'macros/form.html' as form %}
+
+{% block primary_content_inner %}
+  <form method="post" action="">
+    {{ h.csrf_input() }}
+
+    {{ form.input('ckanext.doc_ai_faq.endpoint', id='field-doc-ai-endpoint', label=_('AI endpoint'),
+                  value=values['ckanext.doc_ai_faq.endpoint'], type='url',
+                  placeholder='https://api.openai.com/v1/chat/completions', classes=['control-full']) }}
+
+    {{ form.input('ckanext.doc_ai_faq.token', id='field-doc-ai-token', label=_('AI access token'),
+                  type='password', attrs={'class': 'form-control', 'autocomplete': 'new-password'},
+                  placeholder=_('saved – leave empty to keep') if token_set else '',
+                  classes=['control-full']) }}
+
+    {{ form.input('ckanext.doc_ai_faq.model', id='field-doc-ai-model', label=_('AI model'),
+                  value=values['ckanext.doc_ai_faq.model'], placeholder='gpt-4o-mini', classes=['control-full']) }}
+
+    {{ form.textarea('ckanext.doc_ai_faq.prompt', id='field-doc-ai-prompt', label=_('FAQ prompt'),
+                     value=values['ckanext.doc_ai_faq.prompt'], rows=10) }}
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+    </div>
+  </form>
+{% endblock %}
+
+{# Help in the sidebar, same pattern as CKAN core admin/config.html. Keys must match dataset/extras.py. #}
+{% block secondary_content %}
+  <div class="module module-narrow module-shallow">
+    <h2 class="module-heading">
+      <i class="fa fa-info-circle"></i>
+      {{ _('Settings') }}
+    </h2>
+    <div class="module-content">
+      <p><strong>{{ _('AI endpoint') }}:</strong> {{ _('Address of the AI service.') }}</p>
+      <p><strong>{{ _('AI access token') }}:</strong> {{ _('Key from the AI provider. Leave empty to keep the saved one.') }}</p>
+      <p><strong>{{ _('AI model') }}:</strong> {{ _('Name of the model.') }}
+        <a href="https://platform.openai.com/docs/models" target="_blank" rel="noreferrer">{{ _('All OpenAI models') }}</a></p>
+      <p><strong>{{ _('FAQ prompt') }}:</strong> {{ _('Instruction for the AI.') }}</p>
+    </div>
+  </div>
+
+  <div class="module module-narrow module-shallow">
+    <h2 class="module-heading">
+      <i class="fa fa-info-circle"></i>
+      {{ _('In the dataset') }}
+    </h2>
+    <div class="module-content">
+      <p>{% trans field=_('Custom Field') %}Edit the dataset and add under <em>{{ field }}</em>:{% endtrans %}</p>
+      <p><code>doc-ai-questions</code> ({{ _('required') }}):
+        {{ _('The questions, each line starts with *.') }}</p>
+      <p><code>doc-ai-resource</code> ({{ _('required') }}):
+        {{ _('Name of a resource, PDF or text.') }}</p>
+      <p><code>doc_ai_faq_skip</code> ({{ _('optional') }}):
+        {{ _('true = no FAQ for this dataset.') }}</p>
+      <p><code>doc-ai-faq</code>, <code>doc-ai-error</code>:
+        {{ _('Set automatically. Do not change.') }}</p>
+      <p>{{ _('The FAQ appears about one minute after saving.') }}</p>
+    </div>
+  </div>
+{% endblock %}

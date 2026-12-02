@@ -1,0 +1,37 @@
+{#
+Copy of CKAN 2.11 core macros/form/custom.html. Only change: the value field is a
+<textarea>, so multi-line values like doc-ai-questions survive the dataset form.
+#}
+{% from "macros/form/input_block.html" import input_block %}
+{% from "macros/form/attributes.html" import attributes %}
+
+{% macro custom(names=(), id="", label="", values=(), placeholders=(), error="", classes=[], attrs={}, is_required=false, key_values=()) %}
+{%- set classes = (classes|list) -%}
+{%- set label_id = (id or names[0]) ~ "-key" -%}
+{%- set extra_html = caller() if caller -%}
+{%- do classes.append('control-custom') -%}
+
+{% call input_block(label_id, label or name, error, classes, control_classes=["editor"], extra_html=extra_html, is_required=is_required) %}
+<div class="row">
+    <div class="col-md-6">
+    <div class="input-group" {{ attributes(attrs) }}>
+        <label class="input-group-text">{{ _('Key') }}</label>
+        <input class="form-control" id="{{ id or names[0] }}-key" type="text" name="{{ names[0] }}" value="{{ values[0] | empty_and_escape }}" placeholder="{{ placeholders[0] }}" />
+    </div>
+    </div>
+    <div class="col-md-6 d-flex flex-row-reverse">
+    {% if values[0] or values[1] or error %}
+    <label class="checkbox pull-right" for="{{ id or names[2] }}-remove">
+        <input type="checkbox" id="{{ id or names[2] }}-remove" name="{{ names[2] }}"{% if values[2] %} checked{% endif %} />
+        <span class="btn btn-danger"><span class="fa fa-trash"></span><span class="sr-only">{{ _('Remove') }}</span></span>
+    </label>
+    {% endif %}
+    <div class="input-group" {{ attributes(attrs) }}>
+        <label for="{{ id or names[1] }}-value" class="input-group-text">{{ _('Value') }}</label>
+        <textarea class="form-control" id="{{ id or names[1] }}-value" name="{{ names[1] }}" rows="{{ 4 if values[0] == 'doc-ai-questions' else 1 }}" placeholder="{{ placeholders[1] }}">{{ values[1] | empty_and_escape }}</textarea>
+    </div>
+    </div>
+</div>
+
+{% endcall %}
+{% endmacro %}

@@ -1,0 +1,42 @@
+{# FAQ block on the dataset page (helpers: web/helpers.py). #}
+{% set faq = h.doc_ai_faq_items(pkg) %}
+{% set pending = h.doc_ai_faq_pending(pkg.id) %}
+{% set faq_resource_name = h.get_pkg_dict_extra(pkg, "doc-ai-resource") %}
+{% set faq_model = h.doc_ai_faq_current_model(pkg) %}
+{# error only for editors: they can fix the document, visitors cannot #}
+{% set faq_error = h.get_pkg_dict_extra(pkg, "doc-ai-error") if not pending and h.check_access("package_update", {"id": pkg.id}) %}
+{% if faq or pending or faq_error %}
+  {% asset "doc_ai_faq/doc-ai-faq-css" %}
+
+  <section class="additional-info doc-ai-faq">
+    <h3>{{ _('Questions and answers about the document') }}</h3>
+    {% if pending %}
+      <p class="alert alert-info" role="status">
+        {{ _('The FAQ is being generated. Please reload the page in about one minute.') }}
+      </p>
+    {% endif %}
+    {% if faq_error %}
+      <p class="alert alert-danger" role="alert">
+        {{ _('The FAQ could not be generated:') }}
+        {# job.py stores a code for known errors, so the text can be translated here #}
+        {% if faq_error == "document_too_large" %}
+          {{ _('The document is too large for the AI model. Use a shorter document or choose a model with more context in the DOC-AI-FAQ settings.') }}
+        {% else %}
+          {{ faq_error }}
+        {% endif %}
+      </p>
+    {% endif %}
+    {% if faq %}
+      <p class="text-muted">{{ _('Document: %(name)s', name=faq_resource_name) }}</p>
+      <p class="text-muted">
+        {{ _('These answers were generated automatically by AI (%(model)s) from the document and may contain errors. Click a question to show the answer.', model=faq_model) }}
+      </p>
+      {% for item in faq %}
+        <details class="mb-2">
+          <summary><strong>{{ item.question }}</strong></summary>
+          <div class="mt-1 container">{{ h.render_markdown(item.answer) }}</div>
+        </details>
+      {% endfor %}
+    {% endif %}
+  </section>
+{% endif %}

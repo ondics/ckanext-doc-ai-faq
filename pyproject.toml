@@ -1,0 +1,33 @@
+[project]
+name = "ckanext-doc-ai-faq"
+version = "0.0.1"
+description = "Answers dataset questions from a resource document with an LLM and shows them as FAQ"
+readme = "README.md"
+authors = [{ name = "Julian Waller", email = "waller@ondics.de" }]
+license = { text = "AGPL" }
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+
+keywords = [
+  "AI",
+  "CKAN",
+  "Docs",
+  "FAQ",
+]
+dependencies = ["pypdf"]
+
+[project.urls]
+Homepage = "https://github.com/ondics/ckanext-doc-ai-faq"
+
+[project.entry-points."ckan.plugins"]
+doc_ai_faq = "ckanext.doc_ai_faq.plugin:DocAiFaqPlugin"
+
+[build-system]
+requires = ["setuptools<82"]
+build-backend = "setuptools.build_meta"

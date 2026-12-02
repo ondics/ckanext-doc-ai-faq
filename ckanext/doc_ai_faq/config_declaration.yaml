@@ -1,0 +1,18 @@
+version: 1
+groups:
+  - annotation: ckanext-doc-ai-faq (set in the sysadmin tab DOC-AI-FAQ)
+    options:
+      - key: ckanext.doc_ai_faq.endpoint
+        description: Full URL of an OpenAI-compatible chat completions endpoint.
+        example: https://api.openai.com/v1/chat/completions
+      - key: ckanext.doc_ai_faq.token
+        description: Bearer token for the AI endpoint.
+      - key: ckanext.doc_ai_faq.model
+        description: Model name sent to the AI endpoint.
+        example: gpt-4o-mini
+      - key: ckanext.doc_ai_faq.prompt
+        description: System prompt; the questions and the document text are appended.
+        default: |-
+          Du beantwortest Fragen zu einem Dokument.
+          Antworte ausschließlich auf Basis des Dokuments, knapp und sachlich, in der Sprache der Frage.
+          Steht die Antwort nicht im Dokument, antworte: "Dazu enthält das Dokument keine Angaben."

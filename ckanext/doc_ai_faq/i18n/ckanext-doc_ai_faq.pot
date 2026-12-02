@@ -1,0 +1,122 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-02 09:33+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "AI endpoint"
+msgstr ""
+
+msgid "AI access token"
+msgstr ""
+
+msgid "saved – leave empty to keep"
+msgstr ""
+
+msgid "AI model"
+msgstr ""
+
+msgid "FAQ prompt"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Address of the AI service."
+msgstr ""
+
+msgid "Key from the AI provider. Leave empty to keep the saved one."
+msgstr ""
+
+msgid "Name of the model."
+msgstr ""
+
+msgid "All OpenAI models"
+msgstr ""
+
+msgid "Instruction for the AI."
+msgstr ""
+
+msgid "In the dataset"
+msgstr ""
+
+msgid "Custom Field"
+msgstr ""
+
+#, python-format
+msgid "Edit the dataset and add under <em>%(field)s</em>:"
+msgstr ""
+
+msgid "required"
+msgstr ""
+
+msgid "The questions, each line starts with *."
+msgstr ""
+
+msgid "Name of a resource, PDF or text."
+msgstr ""
+
+msgid "optional"
+msgstr ""
+
+msgid "true = no FAQ for this dataset."
+msgstr ""
+
+msgid "Set automatically. Do not change."
+msgstr ""
+
+msgid "The FAQ appears about one minute after saving."
+msgstr ""
+
+msgid "Questions and answers about the document"
+msgstr ""
+
+msgid "The FAQ is being generated. Please reload the page in about one minute."
+msgstr ""
+
+msgid "The FAQ could not be generated:"
+msgstr ""
+
+msgid ""
+"The document is too large for the AI model. Use a shorter document or "
+"choose a model with more context in the DOC-AI-FAQ settings."
+msgstr ""
+
+#, python-format
+msgid "Document: %(name)s"
+msgstr ""
+
+#, python-format
+msgid ""
+"These answers were generated automatically by AI (%(model)s) from the "
+"document and may contain errors. Click a question to show the answer."
+msgstr ""
+
+msgid "Key"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Value"
+msgstr ""
+
+msgid "DOC-AI-FAQ settings saved."
+msgstr ""
+
