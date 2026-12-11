@@ -8,6 +8,8 @@ FAQ_KEY = "doc-ai-faq"
 ERROR_KEY = "doc-ai-error"  # last failure, shown to dataset editors
 SKIP_KEY = "doc_ai_faq_skip"  # set by the user: no AI run for this dataset
 
+ALL_KEYS = (QUESTIONS_KEY, RESOURCE_KEY, FAQ_KEY, ERROR_KEY, SKIP_KEY)
+
 
 def get_extra(pkg, key):
     return next((e["value"] for e in pkg.get("extras") or [] if e["key"] == key), None)

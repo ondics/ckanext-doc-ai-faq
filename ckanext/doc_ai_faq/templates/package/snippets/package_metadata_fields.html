@@ -1,0 +1,8 @@
+{# Dataset form: the DOC-AI-FAQ extras get their own box (doc_ai_faq/form.html) instead of custom fields. #}
+{% ckan_extends %}
+
+{% block custom_fields %}
+  {% snippet 'snippets/custom_form_fields.html',
+     extras=(data.extras or [])|rejectattr("key", "in", h.doc_ai_faq_extra_keys())|list, errors=errors, limit=3 %}
+  {% snippet 'doc_ai_faq/form.html', data=data %}
+{% endblock %}

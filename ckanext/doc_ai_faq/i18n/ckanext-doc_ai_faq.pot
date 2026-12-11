@@ -162,3 +162,54 @@ msgstr ""
 
 msgid "Leave empty to use the default prompt."
 msgstr ""
+
+msgid "Add a PDF or text file to this dataset first. Then you can set up the FAQ here."
+msgstr ""
+
+msgid "AI answers questions about a document in this dataset. Visitors see the answers as FAQ on the dataset page."
+msgstr ""
+
+msgid "Set up FAQ"
+msgstr ""
+
+msgid "Visitors see these questions and answers as FAQ on the dataset page."
+msgstr ""
+
+msgid "Document"
+msgstr ""
+
+msgid "Questions"
+msgstr ""
+
+msgid "What is the document about?"
+msgstr ""
+
+msgid "One question per line. The AI answers them after you save the dataset."
+msgstr ""
+
+msgid "To use a different document, remove the FAQ and set it up again."
+msgstr ""
+
+msgid "New question"
+msgstr ""
+
+msgid "Choose a question"
+msgstr ""
+
+msgid "Question %(number)s"
+msgstr ""
+
+msgid "Answer"
+msgstr ""
+
+msgid "Leave empty and the AI answers this question when you save."
+msgstr ""
+
+msgid "Delete this question"
+msgstr ""
+
+msgid "Ask the AI again when saving. This replaces all answers."
+msgstr ""
+
+msgid "Remove the FAQ with all questions and answers"
+msgstr ""

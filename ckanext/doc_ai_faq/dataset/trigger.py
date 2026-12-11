@@ -6,8 +6,16 @@ import ckan.plugins.toolkit as tk
 from ckan import model
 from sqlalchemy import event
 
-from ckanext.doc_ai_faq.dataset.extras import QUESTIONS_KEY, get_extra, is_skipped
+from ckanext.doc_ai_faq.dataset.extras import (
+    FAQ_KEY,
+    QUESTIONS_KEY,
+    get_extra,
+    is_skipped,
+)
 from ckanext.doc_ai_faq.worker import job
+
+# set by dataset/form.py: run the AI although a FAQ is stored
+REGENERATE_FLAG = "doc_ai_faq_regenerate"
 
 
 def on_dataset_change(context, pkg_dict):
@@ -15,6 +23,7 @@ def on_dataset_change(context, pkg_dict):
         context.get(job.SKIP_FLAG)
         or is_skipped(pkg_dict)
         or not get_extra(pkg_dict, QUESTIONS_KEY)
+        or (get_extra(pkg_dict, FAQ_KEY) and not context.get(REGENERATE_FLAG))
     ):
         return
     pkg_id: Any = pkg_dict.get("id") or pkg_dict["name"]

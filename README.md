@@ -155,7 +155,26 @@ for every job, no restart needed. Defaults may also be set in `ckan.ini`:
 
 ## Usage
 
-Add these custom fields (extras) to a dataset:
+Edit a dataset that has a PDF or text resource. Below the custom fields
+is the DOC-AI-FAQ box:
+
+1. Click **Set up FAQ**, choose the document and enter the questions,
+   one per line.
+2. Save the dataset. The background job asks the AI and stores the answers.
+
+When you edit the dataset again, the document is locked. Pick a question
+in the dropdown to change its wording or its answer, delete it, or add a
+new one. Saving calls the AI again only if "Ask the AI again when saving"
+is ticked or a question has no answer, e.g. a new one. All other answers
+stay as you edited them.
+
+To use a different document, tick "Remove the FAQ with all questions and
+answers", save, and set up the FAQ again.
+
+### Dataset extras
+
+The box stores everything in dataset extras. The dataset form and the
+"Additional Info" table hide them, API clients can still use them:
 
 **doc-ai-questions**: The questions. Each question starts with `*` at the
 beginning of a line. Following lines belong to the question before.
@@ -169,13 +188,17 @@ beginning of a line. Following lines belong to the question before.
 **doc_ai_faq_skip** (optional): Any value, e.g. `true`, stops the AI run
 for this dataset. `false`, `0`, `no`, `nein` or empty switch it on again.
 
-Saving the dataset or one of its resources starts the job. The answers
-are stored in the extra `doc-ai-faq`. If the run fails, editors see the
+The job starts when a dataset with questions is saved and has no answers
+yet. The answers are stored in the extra `doc-ai-faq`. Delete that extra
+to run the AI again through the API. If the run fails, editors see the
 reason on the dataset page (stored in the extra `doc-ai-error`).
 
 ## Known Limitations
 
-* Every change of the dataset (also only the title) starts a new LLM call.
+* Uploading a new version of the document does not update existing
+  answers. Tick "Ask the AI again when saving" afterwards.
+* The DOC-AI-FAQ box is in the edit form only. A new dataset has no
+  resources yet, so set up the FAQ after adding the document.
 * Large documents are not shortened. If they exceed the context window
   of the model, the job fails and editors see a hint.
 * Uploads are read from local filesystem storage only (no S3 etc.).

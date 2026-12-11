@@ -5,7 +5,7 @@ from ckan.lib.plugins import DefaultTranslation
 from ckan.plugins import toolkit
 
 from ckanext.doc_ai_faq.config import settings
-from ckanext.doc_ai_faq.dataset import trigger
+from ckanext.doc_ai_faq.dataset import form, trigger
 from ckanext.doc_ai_faq.web import admin, helpers
 
 
@@ -15,6 +15,7 @@ class DocAiFaqPlugin(plugins.SingletonPlugin, DefaultTranslation):
     plugins.implements(plugins.IPackageController, inherit=True)
     plugins.implements(plugins.IBlueprint)
     plugins.implements(plugins.ITemplateHelpers)
+    plugins.implements(plugins.IActions)
     plugins.implements(plugins.ITranslation)  # i18n/, domain ckanext-doc_ai_faq
 
     # IConfigurer: templates, css + which settings the admin tab may save
@@ -45,7 +46,12 @@ class DocAiFaqPlugin(plugins.SingletonPlugin, DefaultTranslation):
     def get_blueprint(self):
         return admin.get_blueprints()
 
-    # ITemplateHelpers: dataset page
+    # IActions: the DOC-AI-FAQ box of the dataset form becomes extras
+
+    def get_actions(self):
+        return {"package_update": form.package_update}
+
+    # ITemplateHelpers: dataset page and dataset form
 
     def get_helpers(self):
         return helpers.get_helpers()

@@ -41,6 +41,7 @@ def generate_faq(pkg_id):
     if not setting(ENDPOINT) or not setting(MODEL):
         raise ValueError("doc-ai-faq: AI endpoint or model not configured")
 
+
     try:
         faq = answer.validate_faq(client.ask_llm(questions, reader.read_text(res)))
     except Exception as e:

@@ -161,3 +161,54 @@ msgstr "Viel Erfolg bei der Nutzung wünscht das CKAN-Team der %(link)s."
 
 msgid "Leave empty to use the default prompt."
 msgstr "Leer lassen, um den Standard-Prompt zu verwenden."
+
+msgid "Add a PDF or text file to this dataset first. Then you can set up the FAQ here."
+msgstr "Fügen Sie dem Datensatz zuerst eine PDF- oder Textdatei hinzu. Danach können Sie hier die FAQ einrichten."
+
+msgid "AI answers questions about a document in this dataset. Visitors see the answers as FAQ on the dataset page."
+msgstr "Eine KI beantwortet Fragen zu einem Dokument dieses Datensatzes. Besucher sehen die Antworten als FAQ auf der Datensatzseite."
+
+msgid "Set up FAQ"
+msgstr "FAQ einrichten"
+
+msgid "Visitors see these questions and answers as FAQ on the dataset page."
+msgstr "Besucher sehen diese Fragen und Antworten als FAQ auf der Datensatzseite."
+
+msgid "Document"
+msgstr "Dokument"
+
+msgid "Questions"
+msgstr "Fragen"
+
+msgid "What is the document about?"
+msgstr "Worum geht es in dem Dokument?"
+
+msgid "One question per line. The AI answers them after you save the dataset."
+msgstr "Eine Frage pro Zeile. Die KI beantwortet sie, nachdem Sie den Datensatz gespeichert haben."
+
+msgid "To use a different document, remove the FAQ and set it up again."
+msgstr "Für ein anderes Dokument entfernen Sie die FAQ und richten sie neu ein."
+
+msgid "New question"
+msgstr "Neue Frage"
+
+msgid "Choose a question"
+msgstr "Frage auswählen"
+
+msgid "Question %(number)s"
+msgstr "Frage %(number)s"
+
+msgid "Answer"
+msgstr "Antwort"
+
+msgid "Leave empty and the AI answers this question when you save."
+msgstr "Leer lassen, dann beantwortet die KI diese Frage beim Speichern."
+
+msgid "Delete this question"
+msgstr "Diese Frage löschen"
+
+msgid "Ask the AI again when saving. This replaces all answers."
+msgstr "Beim Speichern die KI neu fragen. Das ersetzt alle Antworten."
+
+msgid "Remove the FAQ with all questions and answers"
+msgstr "FAQ mit allen Fragen und Antworten entfernen"

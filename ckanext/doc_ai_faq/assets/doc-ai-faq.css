@@ -110,3 +110,124 @@
     font-size: 1rem;
   }
 }
+
+/* DOC-AI-FAQ box in the dataset form */
+
+.doc-ai-faq-form {
+  margin: 1.5rem 0;
+}
+
+.doc-ai-faq-banner.doc-ai-faq-banner-small {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 1rem;
+  margin-bottom: 0;
+  padding: 0.75rem 1rem;
+  isolation: isolate;
+  color: #2b2620;
+}
+
+.doc-ai-faq-banner.doc-ai-faq-banner-small img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  height: 100%;
+  min-height: 0;
+}
+
+.doc-ai-faq-banner-small::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(250, 246, 240, 0.92) 0%, rgba(250, 246, 240, 0.8) 50%, rgba(250, 246, 240, 0.2) 85%);
+}
+
+.doc-ai-faq-banner-small h2 {
+  grid-column: 1;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: inherit;
+}
+
+.doc-ai-faq-banner-small > span {
+  grid-column: 1;
+  font-size: 0.875rem;
+}
+
+.doc-ai-faq-banner-small > .btn {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+summary.doc-ai-faq-banner {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary.doc-ai-faq-banner::-webkit-details-marker {
+  display: none;
+}
+
+summary.doc-ai-faq-banner:focus-visible {
+  outline: 2px solid #0d6efd;
+  outline-offset: 2px;
+}
+
+.doc-ai-faq-setup[open] > summary .btn {
+  display: none;
+}
+
+.doc-ai-faq-setup[open] > summary,
+.doc-ai-faq-banner-small:has(+ .doc-ai-faq-box) {
+  border-radius: 0.375rem 0.375rem 0 0;
+}
+
+.doc-ai-faq-box {
+  border: 1px solid #dee2e6;
+  border-top: 0;
+  border-radius: 0 0 0.375rem 0.375rem;
+  padding: 0.75rem 1rem 0.25rem;
+}
+
+.doc-ai-faq-box .form-group {
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .doc-ai-faq-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+  }
+}
+
+/* the dropdown needs doc-ai-faq.js; without it every question shows */
+.doc-ai-faq-box:not(.doc-ai-faq-js) .doc-ai-faq-pick {
+  display: none;
+}
+
+.doc-ai-faq-options {
+  border-top: 1px solid #dee2e6;
+  padding-top: 0.75rem;
+}
+
+@media (max-width: 575px) {
+  .doc-ai-faq-banner.doc-ai-faq-banner-small {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-ai-faq-banner-small > .btn {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+
+  .doc-ai-faq-banner-small::before {
+    background: rgba(250, 246, 240, 0.85);
+  }
+}

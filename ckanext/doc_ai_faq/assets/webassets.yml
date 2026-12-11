@@ -2,3 +2,12 @@ doc-ai-faq-css:
   output: doc_ai_faq/%(version)s-doc-ai-faq.css
   contents:
     - doc-ai-faq.css
+
+doc-ai-faq-js:
+  filters: rjsmin
+  output: doc_ai_faq/%(version)s-doc-ai-faq.js
+  extra:
+    preload:
+      - base/main
+  contents:
+    - doc-ai-faq.js

@@ -1,0 +1,80 @@
+{# DOC-AI-FAQ box in the dataset form. dataset/form.py turns the doc_ai_faq_* fields into extras. #}
+{% import 'macros/form.html' as form %}
+{% asset "doc_ai_faq/doc-ai-faq-css" %}
+{% set box = h.doc_ai_faq_form(data) %}
+
+{% macro banner(tag, text) %}
+  <{{ tag }} class="doc-ai-faq-banner doc-ai-faq-banner-small">
+    <img src="{{ h.url_for_static('/doc_ai_faq/header.jpg') }}" alt="" width="1600" height="560">
+    <h2>DOC-AI-FAQ</h2>
+    <span>{{ text }}</span>
+    {{ caller() if caller }}
+  </{{ tag }}>
+{% endmacro %}
+
+<section class="doc-ai-faq-form">
+  {# the box does not edit these, but the form keeps only the extras it sends #}
+  {% for extra in data.extras or [] if extra.key in ["doc-ai-error", "doc_ai_faq_skip"] %}
+    {{ form.hidden('extras__%d__key' % (900 + loop.index0), extra.key) }}
+    {{ form.hidden('extras__%d__value' % (900 + loop.index0), extra.value) }}
+  {% endfor %}
+
+  {% if box.rows %}
+    {% asset "doc_ai_faq/doc-ai-faq-js" %}
+    {{ banner('div', _('Visitors see these questions and answers as FAQ on the dataset page.')) }}
+    <div class="doc-ai-faq-box" data-module="doc-ai-faq-rows">
+      {{ form.hidden('doc_ai_faq_resource', box.resource) }}
+      <div class="doc-ai-faq-head">
+      {% call form.input('doc_ai_faq_resource_name', id='field-doc-ai-resource', label=_('Document'), value=box.resource_name, attrs={'class': 'form-control', 'disabled': 'disabled'}) %}
+        {{ form.info(_('To use a different document, remove the FAQ and set it up again.')) }}
+      {% endcall %}
+
+      {# doc-ai-faq.js shows only the row picked here; without JS the dropdown stays hidden and all rows show #}
+      {% set options = [] %}
+      {% for row in box.rows %}
+        {% do options.append({'value': loop.index0, 'text': '%d. %s' % (loop.index, row.question)}) %}
+      {% endfor %}
+      {% do options.append({'value': box.rows|length, 'text': _('New question')}) %}
+      {{ form.select('doc_ai_faq_pick', id='field-doc-ai-pick', label=_('Choose a question'), options=options, selected=0, classes=['doc-ai-faq-pick'], attrs={'class': 'form-select'}) }}
+      </div>
+
+      {% for row in box.rows + [{}] %}
+        {% set prefix = 'doc_ai_faq_items__%d__' % loop.index0 %}
+        <div class="doc-ai-faq-row">
+          {{ form.input(prefix ~ 'question', id='field-doc-ai-question-%d' % loop.index,
+               label=_('Question %(number)s', number=loop.index) if row else _('New question'), value=row.question) }}
+          {{ form.markdown(prefix ~ 'answer', id='field-doc-ai-answer-%d' % loop.index, label=_('Answer'), value=row.answer,
+               placeholder=_('Leave empty and the AI answers this question when you save.')) }}
+          {% if row %}
+            {{ form.checkbox(prefix ~ 'deleted', id='field-doc-ai-deleted-%d' % loop.index, label=_('Delete this question'), value='on') }}
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <div class="doc-ai-faq-options">
+        {{ form.checkbox('doc_ai_faq_regenerate', id='field-doc-ai-regenerate', label=_('Ask the AI again when saving. This replaces all answers.'), value='on') }}
+        {{ form.checkbox('doc_ai_faq_remove', id='field-doc-ai-remove', label=_('Remove the FAQ with all questions and answers'), value='on') }}
+      </div>
+    </div>
+
+  {% elif box.resources %}
+    <details class="doc-ai-faq-setup">
+      {% call banner('summary', _('AI answers questions about a document in this dataset. Visitors see the answers as FAQ on the dataset page.')) %}
+        <span class="btn btn-primary">{{ _('Set up FAQ') }}</span>
+      {% endcall %}
+      <div class="doc-ai-faq-box">
+        {% set options = [] %}
+        {% for res in box.resources %}
+          {% do options.append({'value': res.id, 'text': (res.name or res.id) ~ (' (%s)' % res.format if res.format else '')}) %}
+        {% endfor %}
+        {{ form.select('doc_ai_faq_resource', id='field-doc-ai-resource', label=_('Document'), options=options, selected=box.resource, attrs={'class': 'form-select'}) }}
+        {% call form.textarea('doc_ai_faq_questions', id='field-doc-ai-questions', label=_('Questions'), placeholder=_('What is the document about?'), rows=4) %}
+          {{ form.info(_('One question per line. The AI answers them after you save the dataset.')) }}
+        {% endcall %}
+      </div>
+    </details>
+
+  {% else %}
+    {{ banner('div', _('Add a PDF or text file to this dataset first. Then you can set up the FAQ here.')) }}
+  {% endif %}
+</section>
