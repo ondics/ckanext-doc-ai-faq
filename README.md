@@ -146,6 +146,11 @@ placeholder in the language of the admin page, but the worker picks the
 German or English version by `ckan.locale_default`. Any other site language
 gets the English one.
 
+**Save and test connection** saves the form and sends a short test message
+with the saved endpoint, token and model. The page then shows whether the
+model answered, or the reason it did not (address unreachable, wrong token,
+unknown model, ...). The test makes one small AI request.
+
 The values are stored in the `system_info` table. The worker reads them
 for every job, no restart needed. Defaults may also be set in `ckan.ini`:
 

@@ -57,31 +57,6 @@ msgstr "Anweisung an die KI."
 msgid "In the dataset"
 msgstr "Im Datensatz"
 
-msgid "Custom Field"
-msgstr ""
-
-#, python-format
-msgid "Edit the dataset and add under <em>%(field)s</em>:"
-msgstr "Datensatz bearbeiten und unter <em>%(field)s</em> eintragen:"
-
-msgid "required"
-msgstr "Pflicht"
-
-msgid "The questions, each line starts with *."
-msgstr "Die Fragen, jede Zeile beginnt mit *."
-
-msgid "Name of a resource, PDF or text."
-msgstr "Name einer Ressource, PDF oder Text."
-
-msgid "optional"
-msgstr "optional"
-
-msgid "true = no FAQ for this dataset."
-msgstr "true = keine FAQ für diesen Datensatz."
-
-msgid "Set automatically. Do not change."
-msgstr "Wird automatisch gesetzt. Nicht ändern."
-
 msgid "The FAQ appears about one minute after saving."
 msgstr "Die FAQ erscheint etwa eine Minute nach dem Speichern."
 
@@ -104,15 +79,6 @@ msgstr "Dokument: %(name)s"
 #, python-format
 msgid "AI (%(model)s) wrote these answers from the document. They may contain errors. Click a question to see its answer."
 msgstr "Eine KI (%(model)s) hat diese Antworten aus dem Dokument erstellt. Sie können Fehler enthalten. Klicken Sie auf eine Frage, um die Antwort zu sehen."
-
-msgid "Key"
-msgstr ""
-
-msgid "Remove"
-msgstr ""
-
-msgid "Value"
-msgstr ""
 
 msgid "DOC-AI-FAQ settings saved."
 msgstr "DOC-AI-FAQ-Einstellungen gespeichert."
@@ -212,3 +178,24 @@ msgstr "Beim Speichern die KI neu fragen. Das ersetzt alle Antworten."
 
 msgid "Remove the FAQ with all questions and answers"
 msgstr "FAQ mit allen Fragen und Antworten entfernen"
+
+msgid "Save and test connection"
+msgstr "Speichern und Verbindung testen"
+
+msgid "Enter the AI endpoint and the AI model first."
+msgstr "Bitte zuerst AI-Endpunkt und AI-Modell eintragen."
+
+msgid "The AI endpoint did not answer within 30 seconds."
+msgstr "Der AI-Endpunkt hat nicht innerhalb von 30 Sekunden geantwortet."
+
+msgid "Cannot reach the AI endpoint. Check the address."
+msgstr "Der AI-Endpunkt ist nicht erreichbar. Bitte die Adresse prüfen."
+
+msgid "Connection test failed: %(error)s"
+msgstr "Verbindungstest fehlgeschlagen: %(error)s"
+
+msgid "Connection test passed: the model %(model)s answered."
+msgstr "Verbindungstest erfolgreich: Das Modell %(model)s hat geantwortet."
+
+msgid "Edit a dataset that has a PDF or text file. Set up the FAQ in the DOC-AI-FAQ box below the custom fields."
+msgstr "Bearbeiten Sie einen Datensatz mit einer PDF- oder Textdatei. Die FAQ richten Sie in der DOC-AI-FAQ-Box unter den benutzerdefinierten Feldern ein."

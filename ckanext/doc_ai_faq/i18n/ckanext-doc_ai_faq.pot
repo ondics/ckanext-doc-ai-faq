@@ -56,31 +56,6 @@ msgstr ""
 msgid "In the dataset"
 msgstr ""
 
-msgid "Custom Field"
-msgstr ""
-
-#, python-format
-msgid "Edit the dataset and add under <em>%(field)s</em>:"
-msgstr ""
-
-msgid "required"
-msgstr ""
-
-msgid "The questions, each line starts with *."
-msgstr ""
-
-msgid "Name of a resource, PDF or text."
-msgstr ""
-
-msgid "optional"
-msgstr ""
-
-msgid "true = no FAQ for this dataset."
-msgstr ""
-
-msgid "Set automatically. Do not change."
-msgstr ""
-
 msgid "The FAQ appears about one minute after saving."
 msgstr ""
 
@@ -104,15 +79,6 @@ msgstr ""
 
 #, python-format
 msgid "AI (%(model)s) wrote these answers from the document. They may contain errors. Click a question to see its answer."
-msgstr ""
-
-msgid "Key"
-msgstr ""
-
-msgid "Remove"
-msgstr ""
-
-msgid "Value"
 msgstr ""
 
 msgid "DOC-AI-FAQ settings saved."
@@ -212,4 +178,25 @@ msgid "Ask the AI again when saving. This replaces all answers."
 msgstr ""
 
 msgid "Remove the FAQ with all questions and answers"
+msgstr ""
+
+msgid "Save and test connection"
+msgstr ""
+
+msgid "Enter the AI endpoint and the AI model first."
+msgstr ""
+
+msgid "The AI endpoint did not answer within 30 seconds."
+msgstr ""
+
+msgid "Cannot reach the AI endpoint. Check the address."
+msgstr ""
+
+msgid "Connection test failed: %(error)s"
+msgstr ""
+
+msgid "Connection test passed: the model %(model)s answered."
+msgstr ""
+
+msgid "Edit a dataset that has a PDF or text file. Set up the FAQ in the DOC-AI-FAQ box below the custom fields."
 msgstr ""
