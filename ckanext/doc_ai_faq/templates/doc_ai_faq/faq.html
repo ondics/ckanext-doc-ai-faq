@@ -29,7 +29,7 @@
     {% if faq %}
       <p class="text-muted">{{ _('Document: %(name)s', name=faq_resource_name) }}</p>
       <p class="text-muted">
-        {{ _('These answers were generated automatically by AI (%(model)s) from the document and may contain errors. Click a question to show the answer.', model=faq_model) }}
+        {{ _('AI (%(model)s) wrote these answers from the document. They may contain errors. Click a question to see its answer.', model=faq_model) }}
       </p>
       {% for item in faq %}
         <details class="mb-2">

@@ -24,8 +24,8 @@ msgstr "AI-Endpunkt"
 msgid "AI access token"
 msgstr "AI-Zugangstoken"
 
-msgid "saved – leave empty to keep"
-msgstr "gespeichert – leer lassen zum Beibehalten"
+msgid "Saved, leave empty to keep it"
+msgstr "Gespeichert, leer lassen zum Beibehalten"
 
 msgid "AI model"
 msgstr "AI-Modell"
@@ -89,31 +89,21 @@ msgid "Questions and answers about the document"
 msgstr "Fragen und Antworten zum Dokument"
 
 msgid "The FAQ is being generated. Please reload the page in about one minute."
-msgstr "FAQ wird gerade erzeugt. Bitte laden Sie die Seite in etwa einer Minute neu."
+msgstr "Die FAQ wird gerade erzeugt. Bitte laden Sie die Seite in etwa einer Minute neu."
 
 msgid "The FAQ could not be generated:"
-msgstr "FAQ konnte nicht erzeugt werden:"
+msgstr "Die FAQ konnte nicht erzeugt werden:"
 
-msgid ""
-"The document is too large for the AI model. Use a shorter document or choose "
-"a model with more context in the DOC-AI-FAQ settings."
-msgstr ""
-"Das Dokument ist zu groß für das KI-Modell. Bitte ein kürzeres Dokument "
-"verwenden oder in den DOC-AI-FAQ Einstellungen ein Modell mit mehr Kontext "
-"wählen."
+msgid "The document is too large for the AI model. Use a shorter document or choose a model with more context in the DOC-AI-FAQ settings."
+msgstr "Das Dokument ist zu groß für das KI-Modell. Bitte ein kürzeres Dokument verwenden oder in den DOC-AI-FAQ-Einstellungen ein Modell mit mehr Kontext wählen."
 
 #, python-format
 msgid "Document: %(name)s"
 msgstr "Dokument: %(name)s"
 
 #, python-format
-msgid ""
-"These answers were generated automatically by AI (%(model)s) from the "
-"document and may contain errors. Click a question to show the answer."
-msgstr ""
-"Diese Antworten wurden mithilfe von KI (%(model)s) automatisch aus dem "
-"Dokument erzeugt und können Fehler enthalten. Klicken Sie auf eine Frage, um "
-"die Antwort anzuzeigen."
+msgid "AI (%(model)s) wrote these answers from the document. They may contain errors. Click a question to see its answer."
+msgstr "Eine KI (%(model)s) hat diese Antworten aus dem Dokument erstellt. Sie können Fehler enthalten. Klicken Sie auf eine Frage, um die Antwort zu sehen."
 
 msgid "Key"
 msgstr ""
@@ -125,5 +115,49 @@ msgid "Value"
 msgstr ""
 
 msgid "DOC-AI-FAQ settings saved."
-msgstr "DOC-AI-FAQ Einstellungen gespeichert."
+msgstr "DOC-AI-FAQ-Einstellungen gespeichert."
 
+msgid "Analyse documents with artificial intelligence and publish the results"
+msgstr "Dokumente mit künstlicher Intelligenz analysieren und öffentlich bereitstellen"
+
+msgid "How it works"
+msgstr "So funktioniert es"
+
+msgid "The dataset author writes questions about a PDF in the dataset."
+msgstr "Der Autor des Datensatzes legt Fragen zu einem PDF im Datensatz fest."
+
+msgid "Saving the dataset sends the document to the AI, which answers the questions from the document."
+msgstr "Beim Speichern geht das Dokument an die KI. Sie beantwortet die Fragen anhand des Dokuments."
+
+msgid "The answers are stored as metadata in the dataset, where the dataset search finds them."
+msgstr "Die Antworten werden als Metadaten im Datensatz gespeichert, die Datensatzsuche findet sie."
+
+msgid "Notes"
+msgstr "Hinweise"
+
+msgid "The AI runs only when a dataset is saved, so page views add no AI costs."
+msgstr "Die KI läuft nur beim Speichern. Seitenaufrufe verursachen also keine KI-Kosten."
+
+msgid "Choose the AI model according to the complexity and size of the PDF documents."
+msgstr "Das AI-Modell sollte zu Umfang und Komplexität der PDF-Dokumente passen."
+
+msgid "You usually get the access token after signing up with the chosen AI provider."
+msgstr "Das Zugangstoken erhält man in der Regel nach der Anmeldung beim gewählten KI-Anbieter."
+
+msgid "You can also use your own local AI model. Get its URL and token from that installation."
+msgstr "Es kann auch ein eigenes, lokales KI-Modell verwendet werden. URL und Token kommen dann von dieser Installation."
+
+msgid "We recommend adapting the prompt to the AI usage policy of the publishing organisation."
+msgstr "Wir empfehlen, den Prompt an die KI-Nutzungsrichtlinien der veröffentlichenden Organisation anzupassen."
+
+msgid "The FAQ currently supports only one language (see prompt)."
+msgstr "Aktuell unterstützt die FAQ nur eine Sprache (siehe Prompt)."
+
+msgid "Source code on GitHub"
+msgstr "Quellcode auf GitHub"
+
+msgid "The CKAN team of %(link)s wishes you every success."
+msgstr "Viel Erfolg bei der Nutzung wünscht das CKAN-Team der %(link)s."
+
+msgid "Leave empty to use the default prompt."
+msgstr "Leer lassen, um den Standard-Prompt zu verwenden."

@@ -23,7 +23,7 @@ msgstr ""
 msgid "AI access token"
 msgstr ""
 
-msgid "saved – leave empty to keep"
+msgid "Saved, leave empty to keep it"
 msgstr ""
 
 msgid "AI model"
@@ -103,9 +103,7 @@ msgid "Document: %(name)s"
 msgstr ""
 
 #, python-format
-msgid ""
-"These answers were generated automatically by AI (%(model)s) from the "
-"document and may contain errors. Click a question to show the answer."
+msgid "AI (%(model)s) wrote these answers from the document. They may contain errors. Click a question to see its answer."
 msgstr ""
 
 msgid "Key"
@@ -120,3 +118,47 @@ msgstr ""
 msgid "DOC-AI-FAQ settings saved."
 msgstr ""
 
+msgid "Analyse documents with artificial intelligence and publish the results"
+msgstr ""
+
+msgid "How it works"
+msgstr ""
+
+msgid "The dataset author writes questions about a PDF in the dataset."
+msgstr ""
+
+msgid "Saving the dataset sends the document to the AI, which answers the questions from the document."
+msgstr ""
+
+msgid "The answers are stored as metadata in the dataset, where the dataset search finds them."
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+msgid "The AI runs only when a dataset is saved, so page views add no AI costs."
+msgstr ""
+
+msgid "Choose the AI model according to the complexity and size of the PDF documents."
+msgstr ""
+
+msgid "You usually get the access token after signing up with the chosen AI provider."
+msgstr ""
+
+msgid "You can also use your own local AI model. Get its URL and token from that installation."
+msgstr ""
+
+msgid "We recommend adapting the prompt to the AI usage policy of the publishing organisation."
+msgstr ""
+
+msgid "The FAQ currently supports only one language (see prompt)."
+msgstr ""
+
+msgid "Source code on GitHub"
+msgstr ""
+
+msgid "The CKAN team of %(link)s wishes you every success."
+msgstr ""
+
+msgid "Leave empty to use the default prompt."
+msgstr ""

@@ -22,6 +22,6 @@ def read_text(res):
         )
     if b"\0" in data[:1024]:
         raise ValueError(
-            f"Resource {res['id']}: unsupported binary format, only PDF and text"
+            f"Resource {res['id']} is a binary file other than PDF. Only PDF and text files can be read."
         )
     return data.decode("utf-8", errors="replace")

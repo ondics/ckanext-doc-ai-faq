@@ -11,8 +11,6 @@ groups:
         description: Model name sent to the AI endpoint.
         example: gpt-4o-mini
       - key: ckanext.doc_ai_faq.prompt
-        description: System prompt; the questions and the document text are appended.
-        default: |-
-          Du beantwortest Fragen zu einem Dokument.
-          Antworte ausschließlich auf Basis des Dokuments, knapp und sachlich, in der Sprache der Frage.
-          Steht die Antwort nicht im Dokument, antworte: "Dazu enthält das Dokument keine Angaben."
+        description: >-
+          System prompt; the questions and the document text are appended.
+          Empty: built-in German or English prompt (ai/prompt.py) in the language of ckan.locale_default.

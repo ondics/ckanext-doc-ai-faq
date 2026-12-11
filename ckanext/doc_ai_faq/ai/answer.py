@@ -9,7 +9,7 @@ def validate_faq(raw):
     try:
         faq = json.loads(raw)
     except ValueError as e:
-        raise ValueError(f"FAQ is not valid JSON: {e}")
+        raise ValueError(f"The AI answer is not valid JSON: {e}")
     if not isinstance(faq, list) or not all(
         isinstance(i, dict)
         and isinstance(i.get("question"), str)
@@ -18,5 +18,5 @@ def validate_faq(raw):
         and i["answer"].strip()
         for i in faq
     ):
-        raise ValueError("FAQ must be a list of {question, answer} objects")
+        raise ValueError("The AI answer must be a list of {question, answer} objects")
     return faq

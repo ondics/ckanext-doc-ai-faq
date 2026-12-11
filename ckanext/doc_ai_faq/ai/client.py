@@ -2,6 +2,7 @@
 
 import logging
 
+from ckan.plugins.toolkit import config
 from requests import HTTPError, Response, post
 
 from ckanext.doc_ai_faq.ai import prompt
@@ -16,7 +17,12 @@ def ask_llm(questions, text):
         headers={"Authorization": f"Bearer {setting(TOKEN)}"},
         json={
             "model": setting(MODEL),
-            "messages": prompt.build_messages(setting(PROMPT), questions, text),
+            "messages": prompt.build_messages(
+                setting(PROMPT)
+                or prompt.default_prompt(config.get("ckan.locale_default")),
+                questions,
+                text,
+            ),
         },
         timeout=300,
     )

@@ -3,6 +3,7 @@
 import ckan.plugins.toolkit as tk
 from flask import Blueprint
 
+from ckanext.doc_ai_faq.ai import prompt
 from ckanext.doc_ai_faq.config.settings import SETTINGS, TOKEN, setting
 
 doc_ai_faq = Blueprint("doc_ai_faq", __name__)
@@ -27,7 +28,12 @@ def admin():
     values = {key: setting(key) or "" for key in SETTINGS}
     token_set = bool(values.pop(TOKEN))
     return tk.render(
-        "doc_ai_faq/admin.html", {"values": values, "token_set": token_set}
+        "doc_ai_faq/admin.html",
+        {
+            "values": values,
+            "token_set": token_set,
+            "default_prompt": prompt.default_prompt(tk.h.lang()),
+        },
     )
 
 

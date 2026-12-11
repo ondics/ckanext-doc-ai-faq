@@ -141,6 +141,10 @@ Leave the field empty to keep the stored token.
 
 **FAQ-Prompt**: System prompt. A JSON format instruction, the document
 text and the questions are appended automatically.
+An empty field means the built-in default prompt. The field shows it as a
+placeholder in the language of the admin page, but the worker picks the
+German or English version by `ckan.locale_default`. Any other site language
+gets the English one.
 
 The values are stored in the `system_info` table. The worker reads them
 for every job, no restart needed. Defaults may also be set in `ckan.ini`:

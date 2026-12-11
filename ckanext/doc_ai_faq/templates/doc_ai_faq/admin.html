@@ -4,6 +4,48 @@
 {% import 'macros/form.html' as form %}
 
 {% block primary_content_inner %}
+  {% asset "doc_ai_faq/doc-ai-faq-css" %}
+
+  <section class="doc-ai-faq-intro">
+    <div class="doc-ai-faq-banner">
+      <img src="{{ h.url_for_static('/doc_ai_faq/header.jpg') }}" alt="" width="1600" height="560">
+      <div class="doc-ai-faq-banner-text">
+        <h1>DOC-AI-FAQ</h1>
+        <p>{{ _('Analyse documents with artificial intelligence and publish the results') }}</p>
+      </div>
+    </div>
+
+    <div class="doc-ai-faq-columns">
+      <div>
+        <h2>{{ _('How it works') }}</h2>
+        <ul>
+          <li>{{ _('The dataset author writes questions about a PDF in the dataset.') }}</li>
+          <li>{{ _('Saving the dataset sends the document to the AI, which answers the questions from the document.') }}</li>
+          <li>{{ _('The answers are stored as metadata in the dataset, where the dataset search finds them.') }}</li>
+        </ul>
+      </div>
+      <div>
+        <h2>{{ _('Notes') }}</h2>
+        <ul>
+          <li>{{ _('The AI runs only when a dataset is saved, so page views add no AI costs.') }}</li>
+          <li>{{ _('Choose the AI model according to the complexity and size of the PDF documents.') }}</li>
+          <li>{{ _('You usually get the access token after signing up with the chosen AI provider.') }}</li>
+          <li>{{ _('You can also use your own local AI model. Get its URL and token from that installation.') }}</li>
+          <li>{{ _('We recommend adapting the prompt to the AI usage policy of the publishing organisation.') }}</li>
+          <li>{{ _('The FAQ currently supports only one language (see prompt).') }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <p>
+      <a href="https://github.com/ondics/ckanext-doc-ai-faq" target="_blank" rel="noreferrer">
+        <i class="fa-brands fa-github" aria-hidden="true"></i> {{ _('Source code on GitHub') }}</a>
+    </p>
+    <p class="text-muted">
+      {% trans link=h.link_to('Ondics GmbH', 'https://www.ondics.de', target='_blank', rel='noreferrer') %}The CKAN team of {{ link }} wishes you every success.{% endtrans %}
+    </p>
+  </section>
+
   <form method="post" action="">
     {{ h.csrf_input() }}
 
@@ -13,14 +55,14 @@
 
     {{ form.input('ckanext.doc_ai_faq.token', id='field-doc-ai-token', label=_('AI access token'),
                   type='password', attrs={'class': 'form-control', 'autocomplete': 'new-password'},
-                  placeholder=_('saved – leave empty to keep') if token_set else '',
+                  placeholder=_('Saved, leave empty to keep it') if token_set else '',
                   classes=['control-full']) }}
 
     {{ form.input('ckanext.doc_ai_faq.model', id='field-doc-ai-model', label=_('AI model'),
                   value=values['ckanext.doc_ai_faq.model'], placeholder='gpt-4o-mini', classes=['control-full']) }}
 
     {{ form.textarea('ckanext.doc_ai_faq.prompt', id='field-doc-ai-prompt', label=_('FAQ prompt'),
-                     value=values['ckanext.doc_ai_faq.prompt'], rows=10) }}
+                     value=values['ckanext.doc_ai_faq.prompt'], placeholder=default_prompt, rows=10) }}
 
     <div class="form-actions">
       <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
@@ -40,7 +82,8 @@
       <p><strong>{{ _('AI access token') }}:</strong> {{ _('Key from the AI provider. Leave empty to keep the saved one.') }}</p>
       <p><strong>{{ _('AI model') }}:</strong> {{ _('Name of the model.') }}
         <a href="https://platform.openai.com/docs/models" target="_blank" rel="noreferrer">{{ _('All OpenAI models') }}</a></p>
-      <p><strong>{{ _('FAQ prompt') }}:</strong> {{ _('Instruction for the AI.') }}</p>
+      <p><strong>{{ _('FAQ prompt') }}:</strong> {{ _('Instruction for the AI.') }}
+        {{ _('Leave empty to use the default prompt.') }}</p>
     </div>
   </div>
 
