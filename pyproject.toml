@@ -1,9 +1,9 @@
 [project]
 name = "ckanext-doc-ai-faq"
-version = "0.0.1"
+version = "1.0.0"
 description = "Answers dataset questions from a resource document with an LLM and shows them as FAQ"
 readme = "README.md"
-authors = [{ name = "Julian Waller", email = "waller@ondics.de" }]
+authors = [{ name = "Ondics GmbH", email = "info@ondics.de" }]
 license = { text = "AGPL" }
 classifiers = [
   "Development Status :: 4 - Beta",

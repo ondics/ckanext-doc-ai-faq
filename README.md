@@ -11,6 +11,11 @@ endpoint and stores the answers in the dataset.
 Visitors see the answers as collapsible FAQ above "Additional Info".
 Editors also see why a run failed, e.g. when the document is too
 large for the model.
+### Questions
+![doc-ai-faq](./docs/Questions.png)
+
+### Configuration
+![doc-ai-faq](./docs/Config.png)
 
 Tested on CKAN 2.11
 
