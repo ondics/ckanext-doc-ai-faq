@@ -1,9 +1,10 @@
-# ckanext-doc-ai-faq
+# CKAN Extension Document AI FAQ
 
-![doc-ai-faq](./docs/ckanext-document-ai-faq.png)
 
 CKAN extension that answers questions about a dataset's document
 with an LLM and shows the answers as FAQ on the dataset page.
+
+This extension brings AI power to CKAN document resources without risking AI costs to explode.
 
 The dataset author lists the questions and picks a resource (PDF or text).
 On every change of the dataset a background job reads the document,
@@ -13,13 +14,8 @@ endpoint and stores the answers in the dataset.
 Visitors see the answers as collapsible FAQ above "Additional Info".
 Editors also see why a run failed, e.g. when the document is too
 large for the model.
-### Questions
-![doc-ai-faq](./docs/Questions.png)
 
-### Configuration
-![doc-ai-faq](./docs/Config.png)
-
-Tested on CKAN 2.11
+Tested with: CKAN 2.11
 
 Published on
 
@@ -31,7 +27,25 @@ Published on
 * A running CKAN background worker (`ckan jobs worker`), see below.
   Without a worker no FAQ is generated.
 * An OpenAI-compatible chat completions endpoint
-  (OpenAI, Mistral, Ollama, vLLM, LiteLLM, ...)
+  (OpenAI, Mistral, Ollama, vLLM, LiteLLM, ...) and a token
+
+### AI Configuration in User interface 
+
+The system administrator configures 
+* the Ai endpoint
+* the AI token
+* AI model and
+* the system prompt / harness
+
+No additional ENV-variable, no .ini settings are required.
+
+<img src="./docs/Config.png" alt="Alt Text" style="width:75%; height:auto;">
+
+### Questions and answers for the end users
+
+The data author selects a document resource and creates questions - one question a line.
+
+<img src="./docs/Questions.png" alt="Alt Text" style="width:50%; height:auto;">
 
 ## Installation
 
@@ -137,11 +151,11 @@ The worker does not reload code: restart it after updating the extension.
 
 ## Configuration
 
-As sysadmin open `/ckan-admin`, tab **DOC-AI-FAQ**:
+As sysadmin open `/ckan-admin`, tab **DOC-AI-FAQ** in the browser:
 
 **AI-Endpunkt**: Full URL, e.g. `https://api.openai.com/v1/chat/completions`
 
-**AI-Zugangstoken**: Sent as `Authorization: Bearer <token>`.
+**AI-Token**: Sent as `Authorization: Bearer <token>`.
 Leave the field empty to keep the stored token.
 
 **AI-Modell**: Model name, e.g. `gpt-4o-mini`
@@ -204,6 +218,10 @@ The job starts when a dataset with questions is saved and has no answers
 yet. The answers are stored in the extra `doc-ai-faq`. Delete that extra
 to run the AI again through the API. If the run fails, editors see the
 reason on the dataset page (stored in the extra `doc-ai-error`).
+
+## Extension architecture
+
+![doc-ai-faq](./docs/ckanext-document-ai-faq.png)
 
 ## Known Limitations
 
