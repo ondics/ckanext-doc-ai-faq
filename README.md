@@ -1,5 +1,7 @@
 # ckanext-doc-ai-faq
 
+![doc-ai-faq](./docs/ckanext-document-ai-faq.png)
+
 CKAN extension that answers questions about a dataset's document
 with an LLM and shows the answers as FAQ on the dataset page.
 
